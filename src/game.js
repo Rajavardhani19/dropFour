@@ -1,5 +1,5 @@
 const r = require("raylib");
-
+const d = require("./draw_UI.js");
 const running = () => {
   return !r.WindowShouldClose();
 };
@@ -8,31 +8,20 @@ const setup = () => {
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(500, 500, "dropFour");
   r.SetTargetFPS(60);
-  const grid = { rows: 5, cols: 5, width: 50, height: 50, gap: 10 };
-  return { grid };
+  const table = Array.from({ length: 6 }, () =>
+    Array.from({ length: 7 }, () => 0),
+  );
+  const grid = { rows: 6, cols: 7, width: 50, height: 50, gap: 10 };
+  return { table, grid };
 };
 
-const update = () => {};
+const update = (world) => {};
 
-const drawGrid = (grid) => {
-  const { rows, cols, width, height, gap } = grid;
-  for (let i = 1; i <= rows; i++) {
-    for (let j = 1; j <= cols; j++) {
-      r.DrawRectangle(
-        i * (width + gap),
-        j * (height + gap),
-        width,
-        height,
-        r.BLACK,
-      );
-    }
-  }
-};
-
-const draw = ({ grid }) => {
+const draw = ({ table, grid }) => {
   r.BeginDrawing();
   r.ClearBackground(r.WHITE);
-  drawGrid(grid);
+  d.drawGrid(grid);
+  d.drawBallsInsideGrid(table, grid, 15);
   r.EndDrawing();
 };
 
