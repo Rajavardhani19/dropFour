@@ -34,19 +34,14 @@ const horzMatch = (row, col, grid, game) => {
 };
 
 const vertMatch = (row, col, grid, game) => {
-  let mathcedCount = 1;
-  let presentRow = row;
-  if (!game.isGameOver) {
-    while (mathcedCount < 4) {
-      presentRow += 1;
-      if (
-        grid[presentRow] === undefined ||
-        grid[row][col] != grid[presentRow][col]
-      )
-        return false;
-      mathcedCount++;
-    }
+  if (grid[row + 3] === undefined) return;
+
+  const cropArray = [];
+  for (let i = row; i < row + 4; i++) {
+    cropArray.push(grid[i][col]);
   }
+  if (!cropArray.every((value) => grid[row][col] === value)) return;
+
   game.win = grid[row][col] === 1 ? "RED" : "YELLOW";
   return true;
 };
