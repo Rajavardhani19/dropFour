@@ -1,5 +1,7 @@
 const r = require("raylib");
-const d = require("./draw_UI.js");
+const UI = require("./draw_UI.js");
+const g = require("./gameState.js");
+
 const running = () => {
   return !r.WindowShouldClose();
 };
@@ -8,30 +10,37 @@ const setup = () => {
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(500, 500, "dropFour");
   r.SetTargetFPS(60);
-  const table = Array.from({ length: 6 }, () =>
+
+  const board = Array.from({ length: 6 }, () =>
     Array.from({ length: 7 }, () => 0),
   );
-  const grid = { rows: 6, cols: 6, width: 50, height: 50, gap: 10 };
+  const grid = { rows: 6, cols: 7, width: 50, height: 50 };
   const ball = { radius: 15 };
-  return { table, grid, colorValue: 1, ball, column: 0 };
+  const gameState = {
+    error: false,
+    isGameOver: false,
+    Win: "White",
+    currentPlayer: 1,
+  };
+  return { board, grid, ball, gameState };
 };
 
 const update = (world) => {
-  const { grid, table } = world;
-  if (r.IsMouseButtonPressed(r.MOUSE_BUTTON_LEFT)) {
-    world.colorValue = world.colorValue === 1 ? 2 : 1;
-    const column = Math.floor(r.GetMouseX() / (grid.width + grid.gap));
-    d.fillCellWithColor(column, table, world.colorValue);
-  }
+  const { grid, board, gameState } = world;
+
+  if (gameState.isGameOver) return;
+  g.updateDashboard(board, grid, gameState);
 };
 
-const draw = ({ ball, colorValue, table, grid }) => {
+const draw = ({ ball, board, grid, gameState }) => {
   r.BeginDrawing();
   r.ClearBackground(r.WHITE);
 
-  d.generatePlayersBall(ball.radius, colorValue);
-  d.drawGrid(grid);
-  d.drawBallsInsideGrid(table, grid, ball.radius);
+  UI.drawDashboard(board, grid, ball, gameState);
+
+  if (gameState.error) UI.errorMsg(gameState);
+  if (gameState.isGameOver) UI.drawGameOver(gameState);
+
   r.EndDrawing();
 };
 
