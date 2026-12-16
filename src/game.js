@@ -1,5 +1,5 @@
 const r = require("raylib");
-const UI = require("./draw_UI.js");
+const UI = require("./drawUI.js");
 const g = require("./gameState.js");
 
 const running = () => {
@@ -7,40 +7,29 @@ const running = () => {
 };
 
 const setup = () => {
+  const screen = { WIDTH: 500, HEIGHT: 500, TITLE: "dropFour", FPS: 60 };
+
   r.SetTraceLogLevel(r.LOG_NONE);
-  r.InitWindow(500, 500, "dropFour");
-  r.SetTargetFPS(60);
+  r.InitWindow(screen.WIDTH, screen.HEIGHT, screen.TITLE);
+  r.SetTargetFPS(screen.FPS);
 
-  const board = Array.from({ length: 6 }, () =>
-    Array.from({ length: 7 }, () => 0),
-  );
-  const grid = { rows: 6, cols: 7, width: 50, height: 50 };
-  const ball = { radius: 15 };
-  const gameState = {
-    error: false,
-    isGameOver: false,
-    Win: "White",
-    currentPlayer: 1,
-  };
-  return { board, grid, ball, gameState };
+  return g.getGameInfo();
 };
 
-const update = (world) => {
-  const { grid, board, gameState } = world;
-
+const update = ({ grid, board, gameState, gameConfig }) => {
   if (gameState.isGameOver) return;
-  g.updateDashboard(board, grid, gameState);
+
+  g.updateDashboard(board, grid, gameState, gameConfig);
 };
 
-const draw = ({ ball, board, grid, gameState }) => {
+const draw = ({ board, grid, ball, gameState, gameConfig }) => {
   r.BeginDrawing();
-  r.ClearBackground(r.WHITE);
+  r.ClearBackground(r.ORANGE);
 
   UI.drawDashboard(board, grid, ball, gameState);
 
-  if (gameState.error) UI.errorMsg(gameState);
+  if (gameState.error) UI.errorMsg(gameState, gameConfig);
   if (gameState.isGameOver) UI.drawGameOver(gameState);
-
   r.EndDrawing();
 };
 
