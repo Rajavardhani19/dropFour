@@ -7,28 +7,28 @@ const running = () => {
 };
 
 const setup = () => {
-  const screen = { WIDTH: 500, HEIGHT: 500, TITLE: "dropFour", FPS: 60 };
+  const screen = { WIDTH: 800, HEIGHT: 800, TITLE: "dropFour", FPS: 60 };
 
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(screen.WIDTH, screen.HEIGHT, screen.TITLE);
   r.SetTargetFPS(screen.FPS);
 
-  return g.getGameInfo();
+  return g.getGameData();
 };
 
 const update = ({ grid, board, gameState, gameConfig }) => {
   if (gameState.isGameOver) return;
 
-  g.updateDashboard(board, grid, gameState, gameConfig);
+  g.updateGrid(board, grid, gameState, gameConfig);
 };
 
-const draw = ({ board, grid, ball, gameState, gameConfig }) => {
+const draw = ({ board, grid, ball, gameState }) => {
   r.BeginDrawing();
-  r.ClearBackground(r.ORANGE);
+  r.ClearBackground(r.GOLD);
 
   UI.drawDashboard(board, grid, ball, gameState);
 
-  if (gameState.error) UI.errorMsg(gameState, gameConfig);
+  if (gameState.error) UI.errorMsg(gameState);
   if (gameState.isGameOver) UI.drawGameOver(gameState);
   r.EndDrawing();
 };

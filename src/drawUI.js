@@ -8,13 +8,13 @@ const drawGrid = (grid) => {
       const x = col * width;
       const y = row * height;
 
-      r.DrawRectangle(x, y, width, height, r.BLACK);
+      r.DrawRectangle(x, y, width, height, r.BROWN);
     }
   }
 };
 
 const getPlayerBallColor = (player) => {
-  const color = { 0: r.WHITE, 1: r.RED, 2: r.YELLOW };
+  const color = { [-1]: r.WHITE, 0: r.RED, 1: r.YELLOW };
   return color[player];
 };
 
@@ -40,22 +40,20 @@ const generatePlayersBall = (radius, currentPlayer) => {
   );
 };
 
-const displayWinner = (gameState) => {
-  r.DrawText(`PLAYER ${gameState.winner} Won`, 200, 325, 30, r.BLACK);
+const getWinner = (gameState) => {
+  r.DrawText(`PLAYER ${gameState.winner + 1} Won`, 300, 300, 50, r.GOLD);
 };
 
 const drawGameOver = (gameState) => {
-  r.DrawText("GAME OVER", 100, 350, 55, r.BLACK);
+  r.DrawText("GAME OVER", 250, 350, 70, r.MAROON);
 
-  if (gameState.winner != "White") displayWinner(gameState);
+  if (gameState.winner != -1) getWinner(gameState);
 };
 
-const errorMsg = (gameState, gameConfig) => {
+const errorMsg = (gameState) => {
   r.DrawText("select correct cells", 200, 350, 36, r.GREEN);
-  if (--gameConfig.errorFrames === 0) {
-    gameState.error = false;
-    gameConfig.errorFrames = 20;
-  }
+
+  gameState.error = false;
 };
 
 const drawDashboard = (board, grid, ball, gameState) => {
@@ -68,5 +66,5 @@ module.exports = {
   drawDashboard,
   drawGameOver,
   errorMsg,
-  releaseWinner: displayWinner,
+  releaseWinner: getWinner,
 };
