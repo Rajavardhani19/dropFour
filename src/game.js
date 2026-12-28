@@ -16,10 +16,10 @@ const setup = () => {
   return g.getGameData();
 };
 
-const update = ({ grid, board, gameState, gameConfig }) => {
-  if (gameState.isGameOver) return;
+const update = (world) => {
+  if (world.gameState.isGameOver) return;
 
-  g.updateGrid(board, grid, gameState, gameConfig);
+  g.updateGrid(world);
 };
 
 const draw = ({ board, grid, ball, gameState }) => {

@@ -1,41 +1,41 @@
-const isMatchingSequence = (neighbourCells, board, row, col, matchLength) => {
+const isMatchingSequence = (neighbourCells, targetCell, matchLength) => {
   return (
     neighbourCells.length >= matchLength &&
-    neighbourCells.every((n) => board[row][col] === n)
+    neighbourCells.every((n) => targetCell === n)
   );
 };
 
-const hasHorizantalMatch = (row, col, board, matchLength) => {
-  const start = Math.max(0, col - matchLength + 1);
-  const end = Math.min(board[row].length, col + matchLength);
+const hasHorizantalMatch = ({ row, column }, board, matchLength) => {
+  const start = Math.max(0, column - matchLength + 1);
+  const end = Math.min(board[row].length, column + matchLength);
   const croppedBoard = board[row].slice(start, end);
 
   for (let index = 0; index <= croppedBoard.length - matchLength; index++) {
     const neighbourCells = croppedBoard.slice(index, index + matchLength);
 
-    if (isMatchingSequence(neighbourCells, board, row, col, matchLength))
+    if (isMatchingSequence(neighbourCells, board[row][column], matchLength))
       return true;
   }
 
   return false;
 };
 
-const hasVerticalMatch = (startingRow, col, board, matchLength) => {
-  if (board[startingRow + matchLength - 1] === undefined) return;
+const hasVerticalMatch = ({ row, column }, board, matchLength) => {
+  if (board[row + matchLength - 1] === undefined) return;
 
   const croppedBoard = [];
 
-  for (let row = startingRow; row < startingRow + matchLength; row++) {
-    croppedBoard.push(board[row][col]);
+  for (let r = row; r < row + matchLength; r++) {
+    croppedBoard.push(board[r][column]);
   }
 
-  return croppedBoard.every((value) => board[startingRow][col] === value);
+  return croppedBoard.every((value) => board[row][column] === value);
 };
 
-const hasMatchingNeighbours = (row, column, board, gameConfig) => {
+const hasMatchingNeighbours = (position, board, gameConfig) => {
   return (
-    hasHorizantalMatch(row, column, board, gameConfig.requiredMatches) ||
-    hasVerticalMatch(row, column, board, gameConfig.requiredMatches)
+    hasHorizantalMatch(position, board, gameConfig.requiredMatches) ||
+    hasVerticalMatch(position, board, gameConfig.requiredMatches)
   );
 };
 

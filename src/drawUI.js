@@ -24,7 +24,7 @@ const drawBallsInsideGrid = (board, { width, height }, radius) => {
       const color = getPlayerBallColor(board[row][col]);
 
       const x = col * width + width / 2;
-      const y = row * height + width / 2;
+      const y = row * height + height / 2;
 
       r.DrawCircle(x, y, radius, color);
     }
@@ -40,14 +40,14 @@ const generatePlayersBall = (radius, currentPlayer) => {
   );
 };
 
-const getWinner = (gameState) => {
+const drawWinnerMessage = (gameState) => {
   r.DrawText(`PLAYER ${gameState.winner + 1} Won`, 300, 300, 50, r.GOLD);
 };
 
 const drawGameOver = (gameState) => {
   r.DrawText("GAME OVER", 250, 350, 70, r.MAROON);
 
-  if (gameState.winner != -1) getWinner(gameState);
+  if (gameState.winner != -1) drawWinnerMessage(gameState);
 };
 
 const errorMsg = (gameState) => {
@@ -66,5 +66,5 @@ module.exports = {
   drawDashboard,
   drawGameOver,
   errorMsg,
-  releaseWinner: getWinner,
+  releaseWinner: drawWinnerMessage,
 };
